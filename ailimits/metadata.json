@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "nyandaryn"
+            }
+        ],
+        "BugReportUrl": "https://github.com/nyandaryn/plasma-panel-widgets/issues",
+        "Category": "System Information",
+        "Description": "Usage limits of your Claude Code and ChatGPT (Codex) subscriptions",
+        "Icon": "speedometer",
+        "Id": "io.github.nyandaryn.ailimits",
+        "License": "MIT",
+        "Name": "AI Limits",
+        "Version": "1.0.0",
+        "Website": "https://github.com/nyandaryn/plasma-panel-widgets"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

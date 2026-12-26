@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "nyandaryn"
+            }
+        ],
+        "BugReportUrl": "https://github.com/nyandaryn/plasma-panel-widgets/issues",
+        "Category": "System Information",
+        "Description": "CPU, GPU, RAM, swap, network and disk activity in one compact panel block",
+        "Icon": "utilities-system-monitor",
+        "Id": "io.github.nyandaryn.sysbar",
+        "License": "MIT",
+        "Name": "Sysbar",
+        "Version": "1.0.0",
+        "Website": "https://github.com/nyandaryn/plasma-panel-widgets"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

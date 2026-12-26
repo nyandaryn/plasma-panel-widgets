@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="showClaude" type="Bool"><default>true</default></entry>
+        <entry name="showCodex" type="Bool"><default>true</default></entry>
+        <entry name="refreshMinutes" type="Int"><default>5</default><min>1</min><max>120</max></entry>
+        <!-- Absolute path of the codex executable. Empty: search PATH and the usual install folders. -->
+        <entry name="codexPath" type="String"><default></default></entry>
+        <!-- Thin line on the right edge, to set the widget apart from its neighbour. -->
+        <entry name="showSeparator" type="Bool"><default>false</default></entry>
+    </group>
+</kcfg>
