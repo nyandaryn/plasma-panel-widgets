@@ -74,6 +74,11 @@ PlasmoidItem {
         if (hours) return i18nc("hours and minutes left, keep short", "%1h %2m", hours, String(minutes).padStart(2, "0"));
         return i18nc("minutes left, keep short", "%1m", minutes);
     }
+    // Share of the window that has passed; -1 if the reset time is unknown.
+    function elapsed(w) {
+        if (!w.resetsAt || !w.minutes || !isCurrent(w)) return -1;
+        return Math.max(0, 1 - (w.resetsAt - now) / (w.minutes * 60));
+    }
     function windowLabel(minutes) {
         if (minutes === 10080) return i18n("week");
         return minutes % 1440 === 0 ? i18np("%1 day", "%1 days", minutes / 1440)
@@ -187,6 +192,7 @@ PlasmoidItem {
         value: limit?.percent ?? 0
         unlimited: limit === null && (root.limits[provider.key]?.windows ?? []).length > 0
         ready: limit !== null && root.isCurrent(limit)
+        elapsed: limit ? root.elapsed(limit) : -1
         remaining: limit ? root.remaining(limit) : ""
         // Dimmed while showing stale data.
         opacity: root.limits[provider.key]?.error ? 0.5 : 1

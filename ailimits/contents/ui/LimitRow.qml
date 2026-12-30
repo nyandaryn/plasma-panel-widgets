@@ -11,6 +11,8 @@ Item {
     property string remaining
     property real value: 0
     property bool ready: true
+    // Share of the window that has passed (0–1); -1 if unknown.
+    property real elapsed: -1
     // The service answered but has no such limit: gradient bar and ∞.
     property bool unlimited: false
     // Shared width of the time column, so bars and percentages of both rows line up.
@@ -66,6 +68,16 @@ Item {
             color: row.levelColor
             Behavior on width { NumberAnimation { duration: Kirigami.Units.longDuration } }
         }
+    }
+
+    // Time mark: a fill past it means the limit is used faster than the window passes.
+    Rectangle {
+        visible: row.ready && !row.unlimited && row.elapsed >= 0
+        x: track.x + Math.round((track.width - width) * Math.min(1, row.elapsed))
+        y: track.y - 2
+        width: 2
+        height: track.height + 4
+        color: Kirigami.Theme.textColor
     }
 
     Rectangle {

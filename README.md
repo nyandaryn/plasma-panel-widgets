@@ -54,6 +54,8 @@ installed. Most Plasma distributions include them.
 Each row is a service and each column is a limit window: 5 hours (clock) or a week (calendar). The 5-hour column
 appears only if at least one service has such a limit. A gradient bar with ∞ means the service has no limit for that window.
 
+- The mark on a bar shows how much of the window has passed. If the fill is past the mark, you are using the limit faster
+  than time goes by.
 - Hover for the plan, exact reset times and limits of separate models. Click to refresh.
 - A dimmed row shows old data; the tooltip says why.
 
