@@ -10,6 +10,7 @@ KCM.SimpleKCM {
     property alias cfg_showSwap: showSwap.checked
     property alias cfg_showNetwork: showNetwork.checked
     property alias cfg_showDisk: showDisk.checked
+    property alias cfg_showTemperature: showTemperature.checked
     property alias cfg_colorUnits: colorUnits.checked
     property alias cfg_disks: disks.text
     property alias cfg_gpu: gpu.text
@@ -21,6 +22,7 @@ KCM.SimpleKCM {
         QQC2.CheckBox { id: showSwap; text: i18n("Swap") }
         QQC2.CheckBox { id: showNetwork; text: i18n("Network") }
         QQC2.CheckBox { id: showDisk; text: i18n("Disk") }
+        QQC2.CheckBox { id: showTemperature; Kirigami.FormData.label: i18n("Temperature:"); text: i18n("Show for CPU and GPU"); enabled: showCpu.checked || showGpu.checked }
         QQC2.CheckBox { id: colorUnits; Kirigami.FormData.label: i18n("Rates:"); text: i18n("Color Ki, Mi and Gi differently") }
 
         QQC2.TextField {

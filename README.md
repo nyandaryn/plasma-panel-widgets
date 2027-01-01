@@ -4,7 +4,7 @@ Two compact widgets for a horizontal KDE Plasma 6 panel.
 
 | Widget | What it shows |
 |---|---|
-| **Sysbar** | CPU and GPU with a one-minute graph, RAM, swap, network and disk speed |
+| **Sysbar** | CPU and GPU with temperature and a one-minute graph, RAM, swap, network and disk speed |
 | **AI Limits** | How much of your Claude Code and ChatGPT (Codex) subscription limits is used, and when they reset |
 
 **Sysbar**
@@ -38,11 +38,11 @@ Paste this to Claude Code, Codex or another agent that can run commands on your 
 
 ## Sysbar
 
-- CPU, GPU, RAM and swap turn orange from 75% and red from 90%.
+- CPU, GPU, RAM and swap turn orange from 75% and red from 90%. Temperatures turn orange from 80 °C and red from 90 °C.
 - Unit prefixes have their own colors: Ki gray, Mi green, Gi red. They stay distinct under a warm night light filter.
-- Hover for temperatures, video memory and exact amounts. Click to open System Monitor.
+- Hover for video memory and exact amounts. Click to open System Monitor.
 
-In the widget's settings you can hide any part, turn the unit colors off, and choose the disks and the GPU.
+In the widget's settings you can hide any part, turn the temperatures or the unit colors off, and choose the disks and the GPU.
 By default all physical disks are added together. After plugging in a new disk, choose **Detect Disks Again** in the
 right-click menu.
 

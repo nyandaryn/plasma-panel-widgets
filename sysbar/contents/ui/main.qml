@@ -127,8 +127,8 @@ PlasmoidItem {
             anchors.centerIn: parent
             spacing: Kirigami.Units.largeSpacing + 2
 
-            MeterCell { visible: root.cfg.showCpu; label: "CPU"; value: root.num(cpu); ready: cpu.value !== undefined; history: true }
-            MeterCell { visible: root.cfg.showGpu; label: "GPU"; value: root.num(gpu); ready: gpu.value !== undefined; history: true }
+            MeterCell { visible: root.cfg.showCpu; label: "CPU"; value: root.num(cpu); ready: cpu.value !== undefined; history: true; temperature: root.cfg.showTemperature ? cpuTemp.value : undefined }
+            MeterCell { visible: root.cfg.showGpu; label: "GPU"; value: root.num(gpu); ready: gpu.value !== undefined; history: true; temperature: root.cfg.showTemperature ? gpuTemp.value : undefined }
             MeterCell { visible: root.cfg.showRam; label: "RAM"; value: root.num(ram); ready: ram.value !== undefined }
             MeterCell { visible: root.cfg.showSwap; label: "SWAP"; value: root.num(swap); ready: swap.value !== undefined }
             Divider { visible: root.cfg.showNetwork && row.hasMeters }

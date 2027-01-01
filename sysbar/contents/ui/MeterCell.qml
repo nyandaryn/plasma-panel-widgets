@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.quickcharts as Charts
 
-// Label and percentage on top; a one-minute graph or a fill bar below.
+// Label, optional temperature and percentage on top; a one-minute graph or a fill bar below.
 Item {
     id: cell
 
@@ -11,16 +11,25 @@ Item {
     property real value: 0
     property bool ready: true
     property bool history: false
+    // °C; undefined: not shown
+    property var temperature: undefined
 
     readonly property color levelColor: value >= 90 ? Kirigami.Theme.negativeTextColor
                                       : value >= 75 ? Kirigami.Theme.neutralTextColor
                                       : Kirigami.Theme.highlightColor
 
+    readonly property bool hasTemperature: temperature !== undefined
+    readonly property color temperatureColor: temperature >= 90 ? Kirigami.Theme.negativeTextColor
+                                            : temperature >= 80 ? Kirigami.Theme.neutralTextColor
+                                            : Kirigami.Theme.textColor
+
     implicitWidth: Math.ceil(labelMetrics.width + valueMetrics.width) + Kirigami.Units.smallSpacing * 2
+                   + (hasTemperature ? Math.ceil(temperatureMetrics.width) + Kirigami.Units.smallSpacing : 0)
     implicitHeight: 32
 
     TextMetrics { id: labelMetrics; font: labelText.font; text: cell.label }
     TextMetrics { id: valueMetrics; font: valueText.font; text: "100%" }
+    TextMetrics { id: temperatureMetrics; font: temperatureText.font; text: "100°" }
 
     Text {
         id: labelText
@@ -30,6 +39,19 @@ Item {
         opacity: 0.65
         font.family: Kirigami.Theme.smallFont.family
         font.pixelSize: 11
+    }
+
+    Text {
+        id: temperatureText
+        // Next to the widest percentage, so it does not move when the number changes.
+        anchors { right: parent.right; rightMargin: Math.ceil(valueMetrics.width) + Kirigami.Units.smallSpacing; baseline: valueText.baseline }
+        visible: cell.hasTemperature
+        text: cell.hasTemperature ? Math.round(cell.temperature) + "°" : ""
+        color: cell.temperatureColor
+        opacity: cell.temperature >= 80 ? 1 : 0.8
+        font.family: Kirigami.Theme.defaultFont.family
+        font.pixelSize: 11
+        font.features: { "tnum": 1 }
     }
 
     Text {

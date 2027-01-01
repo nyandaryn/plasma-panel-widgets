@@ -83,6 +83,7 @@ Set only what the user needs; the defaults suit most computers. Ask only what yo
 | Key | Default | Meaning |
 |---|---|---|
 | `showCpu`, `showGpu`, `showRam`, `showSwap`, `showNetwork`, `showDisk` | `true` | Show this part |
+| `showTemperature` | `true` | Show the CPU and GPU temperature next to the percentage |
 | `colorUnits` | `true` | Color the unit prefix: Ki gray, Mi green, Gi red |
 | `disks` | empty | Disks to add together, such as `nvme0n1,sda`. Empty: all physical disks |
 | `gpu` | empty | GPU sensor, such as `gpu1`. Empty: all GPUs, with the temperature of `gpu0` |

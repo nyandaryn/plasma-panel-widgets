@@ -8,6 +8,8 @@
         <entry name="showSwap" type="Bool"><default>true</default></entry>
         <entry name="showNetwork" type="Bool"><default>true</default></entry>
         <entry name="showDisk" type="Bool"><default>true</default></entry>
+        <!-- CPU and GPU temperature next to the percentage. -->
+        <entry name="showTemperature" type="Bool"><default>true</default></entry>
         <!-- Color the unit prefixes Ki, Mi and Gi differently. -->
         <entry name="colorUnits" type="Bool"><default>true</default></entry>
         <!-- Comma-separated block device names, e.g. "nvme0n1,sda". Empty: every physical disk. -->
